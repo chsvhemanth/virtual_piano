@@ -639,7 +639,14 @@ const Piano = () => {
                 key={inst}
                 variant={instrument === inst ? "default" : "outline"}
                 size="sm"
-                onClick={() => setInstrument(inst as InstrumentType)}
+                onClick={() => {
+                  setInstrument(inst as InstrumentType);
+                  setActiveInstruments(prev =>
+                    prev.includes(inst as InstrumentType)
+                      ? prev
+                      : [inst as InstrumentType, ...prev]
+                  );
+                }}
                 className="capitalize"
               >
                 {inst === "electric-guitar" ? "Electric Guitar" : inst}
